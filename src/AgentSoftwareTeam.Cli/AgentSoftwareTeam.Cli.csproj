@@ -3,10 +3,13 @@
   <ItemGroup>
     <ProjectReference Include="..\AgentSoftwareTeam.Core\AgentSoftwareTeam.Core.csproj" />
     <ProjectReference Include="..\AgentSoftwareTeam.Infrastructure\AgentSoftwareTeam.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.12" />
   </ItemGroup>
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <UserSecretsId>AgentSoftwareTeam.Cli-LocalSecrets</UserSecretsId>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

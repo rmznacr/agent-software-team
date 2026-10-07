@@ -1,4 +1,5 @@
 using AgentSoftwareTeam.Core.Domain;
+using System.Text.Json;
 
 namespace AgentSoftwareTeam.Core.Tests;
 
@@ -25,5 +26,23 @@ public sealed class DomainContractTests
         Assert.Equal(0, state.RepairCount);
         Assert.Null(state.CurrentAgent);
         Assert.Null(state.LastFailureCategory);
+    }
+
+    [Fact]
+    public void ProviderProbeResultAcceptsOnlyExpectedSuccessJson()
+    {
+        var result = ProviderProbeResult.Parse("{\"status\":\"OK\",\"message\":\"provider connection successful\"}");
+
+        Assert.Equal(ProviderProbeResult.ExpectedStatus, result.Status);
+        Assert.Equal(ProviderProbeResult.ExpectedMessage, result.Message);
+    }
+
+    [Theory]
+    [InlineData("not-json")]
+    [InlineData("{\"status\":\"OK\",\"message\":\"unexpected\"}")]
+    [InlineData("{\"status\":\"OK\",\"message\":\"provider connection successful\",\"extra\":true}")]
+    public void ProviderProbeResultRejectsInvalidOrUnexpectedJson(string json)
+    {
+        Assert.ThrowsAny<JsonException>(() => ProviderProbeResult.Parse(json));
     }
 }

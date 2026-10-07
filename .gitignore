@@ -8,6 +8,9 @@ artifacts/
 appsettings.Local.json
 appsettings.*.local.json
 secrets.json
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
 *.pfx
 *.p12
 .env
