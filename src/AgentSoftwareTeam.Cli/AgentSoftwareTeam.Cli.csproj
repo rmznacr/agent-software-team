@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AgentSoftwareTeam.Core\AgentSoftwareTeam.Core.csproj" />
     <ProjectReference Include="..\AgentSoftwareTeam.Infrastructure\AgentSoftwareTeam.Infrastructure.csproj" />
+    <ProjectReference Include="..\AgentSoftwareTeam.Orchestration\AgentSoftwareTeam.Orchestration.csproj" />
     <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.12" />
   </ItemGroup>

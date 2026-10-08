@@ -1,8 +1,5 @@
 using AgentSoftwareTeam.Core.Domain;
 using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-using OpenAI;
-using System.ClientModel;
 
 namespace AgentSoftwareTeam.Infrastructure;
 
@@ -10,7 +7,7 @@ public static class ProviderProbeAgentFactory
 {
     public const string AgentName = "ProviderProbeAgent";
 
-    public static AIAgent Create(EvrenProviderOptions options)
+    public static AIAgent Create(EvrenProviderOptions options, string? modelId = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         if (!options.TryValidate(out var error))
@@ -18,10 +15,7 @@ public static class ProviderProbeAgentFactory
             throw new ArgumentException(error, nameof(options));
         }
 
-        var openAiClient = new OpenAIClient(
-            new ApiKeyCredential(options.ApiKey!),
-            new OpenAIClientOptions { Endpoint = new Uri(options.BaseUrl!) });
-        var chatClient = openAiClient.GetChatClient(options.Model).AsIChatClient();
+        var chatClient = EvrenChatClientFactory.Create(options, modelId ?? options.Model);
 
         return new ChatClientAgent(
             chatClient,

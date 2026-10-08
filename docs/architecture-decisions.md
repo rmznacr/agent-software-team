@@ -16,3 +16,9 @@
 - **Secret handling.** The API key comes from User Secrets or environment variables and is never printed. No child process is launched or given the key.
 - **Minimal probe context.** One short system instruction and one fixed user request are sent; there are no tools, memory providers, project files, or reused conversation sessions.
 - **Fail closed on output.** The response must parse as exactly the expected two-field JSON object; invalid output maps to `MODEL_OUTPUT_INVALID`.
+
+## M2
+
+- **LLM classification != workflow control.** Manager emits bounded typed task facts only. `DeterministicTaskRouter` maps those facts to an ordered `TaskRoutePlan`; it makes no model call and the plan is not executed in M2.
+- **One bounded classification call.** `ManagerAgent` receives compact instructions and only the current request, guarded at 4,000 characters. Typed `RunAsync<TaskClassification>` requests structured output, which is validated again in Core before routing.
+- **Shared provider, per-role model.** Evren BaseUrl and API key remain shared; each agent factory may choose its model. `AgentModels:Manager` defaults to `qwen/qwen3.8-flash-next`.
